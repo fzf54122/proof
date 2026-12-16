@@ -6,26 +6,26 @@
     "zh": {
       "name": "Proof",
       "kind": "编码 Agent 完工门禁",
-      "summary": "不凭口头完成，用检查结果作证。",
-      "description": "用 YAML 定义仓库检查循环，按依赖执行任务，以 JSON 返回失败任务与证据。只有检查通过，编码 Agent 才能声称完成。",
+      "summary": "让每一次“已完成”，都能由检查结果作证。",
+      "description": "把仓库必需检查写成 YAML 任务循环：Proof 按依赖执行，汇总失败项与证据为 JSON，为编码 Agent 提供明确的完工门槛。",
       "features": [
         "DAG 依赖调度、并发、重试与超时",
         "JSON 报告包含 failed_tasks 与 evidence",
         "neo-runner 二进制配合 Skill 与 Hook 使用"
       ],
-      "commandLabel": "安装二进制和 Claude / Codex 插件，再检查版本"
+      "commandLabel": "运行安装脚本安装二进制与 Claude / Codex 插件，再检查版本"
     },
     "en": {
       "name": "Proof",
       "kind": "Coding-agent completion gate",
-      "summary": "Evidence of completion, not a claim.",
-      "description": "Define repository checks in YAML, execute tasks in dependency order, and return failed tasks and evidence as JSON. Coding agents can claim completion only when the checks pass.",
+      "summary": "Make every completion claim answerable to a check.",
+      "description": "Turn a repository's required checks into a YAML task loop. Proof runs them by dependency, reports failures and evidence as JSON, and gives coding agents a concrete completion gate.",
       "features": [
         "DAG scheduling, concurrency, retries, and timeouts",
         "JSON reports include failed_tasks and evidence",
         "The neo-runner binary works with a Skill and Hook"
       ],
-      "commandLabel": "Install the binary and Claude / Codex plugins, then check the version"
+      "commandLabel": "Run the installer for the binary and Claude / Codex plugins, then check the version"
     },
     "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof-runner/main/scripts/install.sh | bash\nneo-runner --version",
     "docs": "https://github.com/fzf54122/proof-runner/blob/main/README.md",
