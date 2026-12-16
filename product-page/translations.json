@@ -2,7 +2,7 @@
   "proof-runner": {
     "slug": "proof-runner",
     "repo": "proof-runner",
-    "defaultLanguage": "zh",
+    "defaultLanguage": "en",
     "zh": {
       "name": "Proof",
       "kind": "编码 Agent 完工门禁",
