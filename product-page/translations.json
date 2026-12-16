@@ -13,7 +13,30 @@
         "JSON 报告包含 failed_tasks 与 evidence",
         "neo-runner 二进制配合 Skill 与 Hook 使用"
       ],
-      "commandLabel": "运行安装脚本安装二进制与 Claude / Codex 插件，再检查版本"
+      "commandLabel": "运行安装脚本安装二进制与 Claude / Codex 插件，再检查版本",
+      "operations": [
+        {
+          "id": "init",
+          "title": "初始化检查契约",
+          "body": "根据仓库根目录标记生成检查配置，运行前先检查 .agents/loop.yaml。",
+          "code": "neo-runner init",
+          "note": "在项目根目录运行，可用 --preset rust|go|python|node|generic 指定类型。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "plan",
+          "title": "执行前验证",
+          "body": "检查 YAML 并查看依赖执行计划，不启动配置中的任务。",
+          "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
+          "note": "先修复配置错误或依赖环，再运行检查。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "verify",
+          "title": "运行完工门禁",
+          "body": "执行配置中的检查，用结构化证据代替口头声明。",
+          "code": "neo-runner run -f .agents/loop.yaml --output json",
+          "note": "退出码 0 且 ok: true 才通过。退出码 1 需查看 failed_tasks 与 evidence[].excerpt；退出码 2 表示配置加载失败。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "en": {
       "name": "Proof",
@@ -25,7 +48,30 @@
         "JSON reports include failed_tasks and evidence",
         "The neo-runner binary works with a Skill and Hook"
       ],
-      "commandLabel": "Run the installer for the binary and Claude / Codex plugins, then check the version"
+      "commandLabel": "Run the installer for the binary and Claude / Codex plugins, then check the version",
+      "operations": [
+        {
+          "id": "init",
+          "title": "Initialize the contract",
+          "body": "Generate a starting gate from the repository’s root markers, then review .agents/loop.yaml before running it.",
+          "code": "neo-runner init",
+          "note": "Run in your project root. Use --preset rust|go|python|node|generic to override detection. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "plan",
+          "title": "Validate before executing",
+          "body": "Check the YAML and inspect the dependency plan without launching the configured tasks.",
+          "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
+          "note": "Fix configuration errors or dependency cycles before starting the gate. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "verify",
+          "title": "Run the completion gate",
+          "body": "Execute the configured checks and read structured evidence instead of relying on a verbal claim.",
+          "code": "neo-runner run -f .agents/loop.yaml --output json",
+          "note": "Exit 0 with ok: true is green. Exit 1 requires reading failed_tasks and evidence[].excerpt; exit 2 means configuration loading failed. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof-runner/main/scripts/install.sh | bash\nneo-runner --version",
     "docs": "https://github.com/fzf54122/proof-runner/blob/main/README.md",
