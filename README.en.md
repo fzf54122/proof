@@ -10,10 +10,10 @@
 
 [![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org/)
 [![Binary](https://img.shields.io/badge/Binary-neo--runner-2ea043.svg)](crates/runner-cli)
-[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/neo-runner/releases)
+[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/proof-runner/releases)
 [![CI](https://img.shields.io/badge/CI-fmt%20%7C%20clippy%20%7C%20test-4c9aff.svg)](.github/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-f2c94c.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/neo-runner/stargazers)
+[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/proof-runner/stargazers)
 
 [Website](https://fzf54122.github.io/neo-runner/) • [Install](#-install) • [Claude Code](#-use-with-claude-code) • [Star History](#-star-history)
 
@@ -53,10 +53,10 @@ neo-runner init
 Binary only: set `NEO_RUNNER_SKIP_PLUGINS=1` before the curl. If there is no prebuilt asset:
 
 ```bash
-cargo install --git https://github.com/fzf54122/neo-runner --tag v0.2.1 --bin neo-runner
+cargo install --git https://github.com/fzf54122/proof-runner --tag v0.2.1 --bin neo-runner
 ```
 
-Manual downloads: [GitHub Releases](https://github.com/fzf54122/neo-runner/releases).
+Manual downloads: [GitHub Releases](https://github.com/fzf54122/proof-runner/releases).
 
 Verify:
 
