@@ -10,10 +10,10 @@
 
 [![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org/)
 [![Binary](https://img.shields.io/badge/Binary-neo--runner-2ea043.svg)](crates/runner-cli)
-[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/neo-runner/releases)
+[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/proof-runner/releases)
 [![CI](https://img.shields.io/badge/CI-fmt%20%7C%20clippy%20%7C%20test-4c9aff.svg)](.github/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-f2c94c.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/neo-runner/stargazers)
+[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/proof-runner/stargazers)
 
 [官网](https://fzf54122.github.io/neo-runner/) • [⚡ 安装](#-安装) • [🔌 Claude Code](#-在-claude-code-里用) • [✨ 关键能力](#-关键能力) • [⭐ Star 历史](#-star-历史)
 
@@ -53,10 +53,10 @@ neo-runner init
 只装二进制：`NEO_RUNNER_SKIP_PLUGINS=1` 再跑上面的 `curl | bash`。没有预编译包时：
 
 ```bash
-cargo install --git https://github.com/fzf54122/neo-runner --tag v0.2.1 --bin neo-runner
+cargo install --git https://github.com/fzf54122/proof-runner --tag v0.2.1 --bin neo-runner
 ```
 
-手动取附件见 [GitHub Releases](https://github.com/fzf54122/neo-runner/releases)。
+手动取附件见 [GitHub Releases](https://github.com/fzf54122/proof-runner/releases)。
 
 确认：
 
