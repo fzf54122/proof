@@ -6,7 +6,7 @@
     "zh": {
       "name": "Proof",
       "kind": "编码 Agent 完工门禁",
-      "summary": "让每一次“已完成”，都能由检查结果作证。",
+      "summary": "让完成，经得起验证。",
       "description": "把仓库必需检查写成 YAML 任务循环：Proof 按依赖执行，汇总失败项与证据为 JSON，为编码 Agent 提供明确的完工门槛。",
       "features": [
         "DAG 依赖调度、并发、重试与超时",
@@ -18,7 +18,7 @@
     "en": {
       "name": "Proof",
       "kind": "Coding-agent completion gate",
-      "summary": "Make every completion claim answerable to a check.",
+      "summary": "Completion, backed by checks.",
       "description": "Turn a repository's required checks into a YAML task loop. Proof runs them by dependency, reports failures and evidence as JSON, and gives coding agents a concrete completion gate.",
       "features": [
         "DAG scheduling, concurrency, retries, and timeouts",

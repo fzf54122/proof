@@ -5,7 +5,7 @@
   "legacySlug": "neo-runner",
   "legacyHash": "neo-runner",
   "kind": "Agent completion gate",
-  "summary": "Make every completion claim answerable to a check.",
+  "summary": "Completion, backed by checks.",
   "description": "Turn repository checks into a YAML task loop. Run them by dependency, report failures and evidence as JSON, and give coding agents a concrete completion gate.",
   "color": "#a6f0cf",
   "screen": "proof",
@@ -22,7 +22,7 @@
   "zh": {
     "name": "Proof",
     "kind": "编码 Agent 完工门禁",
-    "summary": "不凭口头完成，用检查结果作证。",
+    "summary": "让完成，经得起验证。",
     "description": "用 YAML 定义仓库检查循环，按依赖执行任务，以 JSON 返回失败任务与证据。只有检查通过，编码 Agent 才能声称完成。",
     "features": [
       "DAG 依赖调度、并发、重试与超时",
@@ -34,7 +34,7 @@
   "en": {
     "name": "Proof",
     "kind": "Coding-agent completion gate",
-    "summary": "Evidence of completion, not a claim.",
+    "summary": "Completion, backed by checks.",
     "description": "Define repository checks in YAML, execute tasks in dependency order, and return failed tasks and evidence as JSON. Coding agents can claim completion only when the checks pass.",
     "features": [
       "DAG scheduling, concurrency, retries, and timeouts",
@@ -52,7 +52,7 @@
     "zh": {
       "name": "Proof",
       "kind": "编码 Agent 完工门禁",
-      "summary": "不凭口头完成，用检查结果作证。",
+      "summary": "让完成，经得起验证。",
       "description": "用 YAML 定义仓库检查循环，按依赖执行任务，以 JSON 返回失败任务与证据。只有检查通过，编码 Agent 才能声称完成。",
       "features": [
         "DAG 依赖调度、并发、重试与超时",
@@ -64,7 +64,7 @@
     "en": {
       "name": "Proof",
       "kind": "Coding-agent completion gate",
-      "summary": "Evidence of completion, not a claim.",
+      "summary": "Completion, backed by checks.",
       "description": "Define repository checks in YAML, execute tasks in dependency order, and return failed tasks and evidence as JSON. Coding agents can claim completion only when the checks pass.",
       "features": [
         "DAG scheduling, concurrency, retries, and timeouts",

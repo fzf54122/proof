@@ -55,7 +55,7 @@ html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
  .replace('href="https://github.com/can1357/oh-my-pi"',`href="${source}" aria-label="源码" data-label="sourceAria"`)
  .replace(/<a\b([^>]*)>Skip to content<\/a>/, '<a$1 data-label="skip">跳转到正文</a>')
  .replace('omp², soon!',escape(zh.kind))
- .replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/,`<h1$1>${escape(item.name)}<br/><span class="text-[var(--fg-dim)]" data-field="summary">${escape(zh.summary)}</span></h1>`)
+ .replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/,`<h1$1>${escape(item.name)}<br/><span class="text-[var(--accent)]" style="display:block" data-field="summary">${escape(zh.summary)}</span></h1>`)
  .replace('An agentic harness with all you need built in, powered by a native Rust core, with every tool tuned against real sessions.',escape(zh.description));
 html = html.replace('>'+escape(zh.kind)+'</p>',` data-field="kind">${escape(zh.kind)}</p>`)
  .replace('>'+escape(zh.description)+'</p>',` data-field="description">${escape(zh.description)}</p>`);

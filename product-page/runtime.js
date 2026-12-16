@@ -80,7 +80,11 @@ const setLanguage = value => {
  language=value;const locale=item.locales[value],labels=words[value];
  document.documentElement.lang=value==='zh'?'zh-CN':'en';
  document.title=item.name+' — '+locale.summary+' | fzf';
- for(const field of document.querySelectorAll('[data-field]'))field.textContent=locale[field.dataset.field];
+ for(const field of document.querySelectorAll('[data-field]')){
+  if(field.dataset.field==='summary'&&locale.summary==='让完成，经得起验证。')field.innerHTML='让完成，<br>经得起验证。';
+  else field.textContent=locale[field.dataset.field];
+  if(field.dataset.field==='summary')field.style.textWrap='balance';
+ }
  for(const fact of document.querySelectorAll('[data-feature]'))fact.textContent=locale.features[Number(fact.dataset.feature)];
  for(const node of document.querySelectorAll('[data-label]')){
   const key=node.dataset.label;
