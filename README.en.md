@@ -1,44 +1,23 @@
-# 🚀 neo-runner
+# ✅ Proof
 
-<div align="center">
+**Which checks passed before the agent said “done”?**
 
-<img src="docs/assets/neo-runner-banner.svg" alt="neo-runner banner" width="900" />
+Proof runs your formatting, lint and test commands from `.agents/loop.yaml`. Its Rust CLI, `neo-runner`, schedules tasks by dependency and supports concurrency, retries and timeouts.
 
-**The agent saying "done" is not done. `neo-runner` green is done.**
+[Product page](https://fzf54122.github.io/proof/) · [Install](#install) · [Claude Code](#use-with-claude-code) · [简体中文](README.md) · [Portfolio](https://fzf54122.github.io/)
 
-[中文](README.md) | **English**
+## When is a task done?
 
-[![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org/)
-[![Binary](https://img.shields.io/badge/Binary-neo--runner-2ea043.svg)](crates/runner-cli)
-[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/proof-runner/releases)
-[![CI](https://img.shields.io/badge/CI-fmt%20%7C%20clippy%20%7C%20test-4c9aff.svg)](.github/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-f2c94c.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/proof-runner/stargazers)
+The agent can report success when `neo-runner` exits with code `0` and returns `ok: true`. If a check fails, `failed_tasks` lists the failures and `evidence[].excerpt` shows the relevant output.
 
-[Website](https://fzf54122.github.io/neo-runner/) • [Install](#-install) • [Claude Code](#-use-with-claude-code) • [Star History](#-star-history)
+[Agent contract](docs/agent-contract.md) · [Integration guide](docs/harness.md) · [Capabilities](#capabilities) · [Releases](https://github.com/fzf54122/proof/releases) · [License](LICENSE)
 
-</div>
-
-## 🌟 Positioning
-
-`neo-runner` is a completion gate for coding agents: YAML describes the loop, JSON is the evidence, and exit code 0 is the only signal that work is done.
-
-The engine is still the original Rust orchestrator (DAG, retries, timeouts, concurrency). The product is **binary + Skill + Hook**, not an MCP server.
-
-- 🧭 **Loop as contract**: put fmt/test/lint in `.agents/loop.yaml`.
-- 🛡️ **Red means not done**: if `ok` is `false`, the agent must not claim completion.
-- 📈 **JSON evidence**: `failed_tasks` + `evidence[].excerpt` tell it what to fix next.
-
-Website: [https://fzf54122.github.io/neo-runner/](https://fzf54122.github.io/neo-runner/)
-
-See [docs/agent-contract.md](docs/agent-contract.md) and [docs/harness.md](docs/harness.md).
-
-## ⚡ Install
+## Install
 
 Users do not need a local clone. One command installs the binary and Claude / Codex plugins:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash
 neo-runner --version
 ```
 
@@ -53,10 +32,10 @@ neo-runner init
 Binary only: set `NEO_RUNNER_SKIP_PLUGINS=1` before the curl. If there is no prebuilt asset:
 
 ```bash
-cargo install --git https://github.com/fzf54122/proof-runner --tag v0.2.1 --bin neo-runner
+cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner
 ```
 
-Manual downloads: [GitHub Releases](https://github.com/fzf54122/proof-runner/releases).
+Manual downloads: [GitHub Releases](https://github.com/fzf54122/proof/releases).
 
 Verify:
 
@@ -67,10 +46,10 @@ neo-runner run -f .agents/loop.yaml --output json
 Uninstall the global install (project `.agents/loop.yaml` is left alone):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/uninstall.sh | bash
 ```
 
-## 🔌 Use with Claude Code
+## Use with Claude Code
 
 Three pieces, not MCP:
 
@@ -80,10 +59,10 @@ Three pieces, not MCP:
 | Skill | Tells the model which command to run and how to read JSON |
 | Stop hook | If the project has `.agents/loop.yaml`, force a rerun before the session ends; red blocks completion |
 
-`install.sh` runs `claude plugin marketplace add fzf54122/neo-runner`, `claude plugin marketplace update neo-runner`, then `claude plugin install neo-runner@neo-runner --scope user`. Without the `claude` CLI, type this in the session:
+`install.sh` runs `claude plugin marketplace add fzf54122/proof`, `claude plugin marketplace update neo-runner`, then `claude plugin install neo-runner@neo-runner --scope user`. Without the `claude` CLI, type this in the session:
 
 ```text
-/plugin marketplace add fzf54122/neo-runner
+/plugin marketplace add fzf54122/proof
 /plugin marketplace update neo-runner
 /plugin install neo-runner@neo-runner
 ```
@@ -106,7 +85,7 @@ neo-runner run -f .agents/loop.yaml --output json
 
 `/plugin` should list `neo-runner` as enabled. The plugin is user-level; each project only needs its own `.agents/loop.yaml`.
 
-## ✨ Capabilities
+## Capabilities
 
 - ✅ Task types: `shell` / `http` / `sql` (`http/sql` are MVP).
 - ✅ DAG scheduling: topological sort + cycle detection.
@@ -274,11 +253,11 @@ cargo test -p runner-cli
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/chart?repos=fzf54122/neo-runner&type=Date)](https://www.star-history.com/#fzf54122/neo-runner&Date)
+[![Star History Chart](https://api.star-history.com/chart?repos=fzf54122/proof&type=Date)](https://www.star-history.com/#fzf54122/proof&Date)
 
 ## 🔐 Security & Versioning
 
-- Website: <https://fzf54122.github.io/neo-runner/>
+- Product page: <https://fzf54122.github.io/proof/>
 - Security policy: `SECURITY.md`
 - Changelog: `CHANGELOG.md`
 

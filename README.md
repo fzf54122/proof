@@ -1,44 +1,23 @@
-# 🚀 neo-runner
+# ✅ Proof
 
-<div align="center">
+**Agent 说「完成了」，哪些检查通过了？**
 
-<img src="docs/assets/neo-runner-banner.svg" alt="neo-runner banner" width="900" />
+Proof 按照 `.agents/loop.yaml` 运行项目的格式检查、静态分析和测试。它的 Rust 命令行工具 `neo-runner` 按依赖调度任务，支持并发、重试和超时。
 
-**Agent 说「做完了」不算。`neo-runner` 绿灯才算。**
+[产品页](https://fzf54122.github.io/proof/) · [安装](#安装) · [Claude Code](#在-claude-code-里用) · [English](README.en.md) · [作品集](https://fzf54122.github.io/)
 
-**简体中文** | [English](README.en.md)
+## 如何判断任务是否完成？
 
-[![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org/)
-[![Binary](https://img.shields.io/badge/Binary-neo--runner-2ea043.svg)](crates/runner-cli)
-[![Release](https://img.shields.io/github/v/release/fzf54122/neo-runner.svg)](https://github.com/fzf54122/proof-runner/releases)
-[![CI](https://img.shields.io/badge/CI-fmt%20%7C%20clippy%20%7C%20test-4c9aff.svg)](.github/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-f2c94c.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/fzf54122/neo-runner?style=social)](https://github.com/fzf54122/proof-runner/stargazers)
+当 `neo-runner` 返回退出码 `0` 且 JSON 中的 `ok` 为 `true` 时，Agent 才能报告完成。检查失败时，先看 `failed_tasks` 找到失败的任务，再读 `evidence[].excerpt` 里的输出片段。
 
-[官网](https://fzf54122.github.io/neo-runner/) • [⚡ 安装](#-安装) • [🔌 Claude Code](#-在-claude-code-里用) • [✨ 关键能力](#-关键能力) • [⭐ Star 历史](#-star-历史)
+[Agent 契约](docs/agent-contract.md) · [接入指南](docs/harness.md) · [关键能力](#关键能力) · [版本下载](https://github.com/fzf54122/proof/releases) · [许可证](LICENSE)
 
-</div>
-
-## 🌟 项目定位
-
-`neo-runner` 是给编码 Agent 的完工门禁：YAML 描述循环，JSON 给出证据，只有退出码 0 才允许声称完成。
-
-底层仍是原来的 Rust 任务编排器（DAG、重试、超时、并发），只是默认用法改成了 **二进制 + Skill + Hook**，不是 MCP。
-
-- 🧭 **循环即契约**：把 fmt/test/lint 写进 `.agents/loop.yaml`。
-- 🛡️ **红灯不准撒谎**：`ok: false` 时 Agent 不得说「已完成」。
-- 📈 **JSON 证据**：`failed_tasks` + `evidence[].excerpt` 告诉下一步改什么。
-
-官网：[https://fzf54122.github.io/neo-runner/](https://fzf54122.github.io/neo-runner/)
-
-契约说明见 [docs/agent-contract.md](docs/agent-contract.md)，安装见 [docs/harness.md](docs/harness.md)。
-
-## ⚡ 安装
+## 安装
 
 用户不需要这份仓库的本地代码。一条命令装好二进制和 Claude / Codex 插件：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash
 neo-runner --version
 ```
 
@@ -53,10 +32,10 @@ neo-runner init
 只装二进制：`NEO_RUNNER_SKIP_PLUGINS=1` 再跑上面的 `curl | bash`。没有预编译包时：
 
 ```bash
-cargo install --git https://github.com/fzf54122/proof-runner --tag v0.2.1 --bin neo-runner
+cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner
 ```
 
-手动取附件见 [GitHub Releases](https://github.com/fzf54122/proof-runner/releases)。
+手动取附件见 [GitHub Releases](https://github.com/fzf54122/proof/releases)。
 
 确认：
 
@@ -67,10 +46,10 @@ neo-runner run -f .agents/loop.yaml --output json
 卸载全局安装（不删项目里的 `.agents/loop.yaml`）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/uninstall.sh | bash
 ```
 
-## 🔌 在 Claude Code 里用
+## 在 Claude Code 里用
 
 三件东西，不是 MCP：
 
@@ -80,10 +59,10 @@ curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/un
 | Skill | 告诉模型完工前必须跑哪条命令、怎么读 JSON |
 | Stop hook | 项目里有 `.agents/loop.yaml` 时，会话结束前强制再跑一遍；红灯就拦 |
 
-`install.sh` 会调用 `claude plugin marketplace add fzf54122/neo-runner`、`claude plugin marketplace update neo-runner`，再 `claude plugin install neo-runner@neo-runner --scope user`。没有 `claude` CLI 时，在对话框里输入：
+`install.sh` 会调用 `claude plugin marketplace add fzf54122/proof`、`claude plugin marketplace update neo-runner`，再 `claude plugin install neo-runner@neo-runner --scope user`。没有 `claude` CLI 时，在对话框里输入：
 
 ```text
-/plugin marketplace add fzf54122/neo-runner
+/plugin marketplace add fzf54122/proof
 /plugin marketplace update neo-runner
 /plugin install neo-runner@neo-runner
 ```
@@ -106,7 +85,7 @@ neo-runner run -f .agents/loop.yaml --output json
 
 `/plugin` 能看到 `neo-runner` 已启用即加载成功。plugin 装一次是用户级的，每个项目只要有自己的 `.agents/loop.yaml`。
 
-## ✨ 关键能力
+## 关键能力
 
 - ✅ 任务类型：`shell` / `http` / `sql`（`http/sql` 为 MVP）。
 - ✅ DAG 调度：拓扑排序、依赖校验、循环检测。
@@ -289,11 +268,11 @@ CI 质量门禁：
 
 ## ⭐ Star 历史
 
-[![Star History Chart](https://api.star-history.com/chart?repos=fzf54122/neo-runner&type=Date)](https://www.star-history.com/#fzf54122/neo-runner&Date)
+[![Star History Chart](https://api.star-history.com/chart?repos=fzf54122/proof&type=Date)](https://www.star-history.com/#fzf54122/proof&Date)
 
 ## 🔐 安全与版本
 
-- 官网：<https://fzf54122.github.io/neo-runner/>
+- 官网：<https://fzf54122.github.io/proof/>
 - 安全策略：`SECURITY.md`
 - 变更日志：`CHANGELOG.md`
 

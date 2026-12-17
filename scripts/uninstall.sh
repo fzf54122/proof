@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-repo="fzf54122/neo-runner"
+repo="fzf54122/proof"
 prefix="${NEO_RUNNER_PREFIX:-${HOME}/.local/bin}"
 skip_plugins="${NEO_RUNNER_SKIP_PLUGINS:-0}"
 skip_path="${NEO_RUNNER_SKIP_PATH:-0}"

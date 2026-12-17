@@ -3,15 +3,15 @@
 // @FileName: copy.js
 // @Software: Claude Code
 
-export const REPO_URL = 'https://github.com/fzf54122/neo-runner'
+export const REPO_URL = 'https://github.com/fzf54122/proof'
 export const INSTALL_CMD =
-  'curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash'
+  'curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash'
 export const UNINSTALL_CMD =
-  'curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/uninstall.sh | bash'
+  'curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/uninstall.sh | bash'
 export const RUN_CMD = 'neo-runner run -f .agents/loop.yaml --output json'
 export const INIT_CMD = 'neo-runner init'
 export const CARGO_CMD =
-  'cargo install --git https://github.com/fzf54122/neo-runner --tag v0.2.1 --bin neo-runner'
+  'cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner'
 export const SKIP_PLUGINS_CMD = `NEO_RUNNER_SKIP_PLUGINS=1 ${INSTALL_CMD}`
 
 export const copy = {
@@ -284,7 +284,7 @@ neo-runner init --skill
 没有 \`claude\` CLI 时，在对话框里输入：
 
 \`\`\`text
-/plugin marketplace add fzf54122/neo-runner
+/plugin marketplace add fzf54122/proof
 /plugin marketplace update neo-runner
 /plugin install neo-runner@neo-runner
 \`\`\`
@@ -436,7 +436,7 @@ neo-runner init --skill
 Without the \`claude\` CLI, type this in the chat:
 
 \`\`\`text
-/plugin marketplace add fzf54122/neo-runner
+/plugin marketplace add fzf54122/proof
 /plugin marketplace update neo-runner
 /plugin install neo-runner@neo-runner
 \`\`\`

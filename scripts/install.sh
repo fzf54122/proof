@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-repo="fzf54122/neo-runner"
+repo="fzf54122/proof"
 tag="${NEO_RUNNER_TAG:-latest}"
 prefix="${NEO_RUNNER_PREFIX:-${HOME}/.local/bin}"
 skip_plugins="${NEO_RUNNER_SKIP_PLUGINS:-0}"

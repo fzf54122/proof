@@ -2,31 +2,31 @@
 
 同一份二进制，三份说明书。用户不需要这份仓库的本地代码。不要为 Claude 单独做 MCP。
 
-官网：<https://fzf54122.github.io/neo-runner/>
+官网：<https://fzf54122.github.io/proof/>
 
 ## 一条命令
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash
 ```
 
 这会：
 
 - 从 GitHub Releases 安装 `neo-runner` 到 `~/.local/bin`（可用 `NEO_RUNNER_PREFIX` 改）
 - 尽量把该目录写进 shell `PATH`
-- 本机有 `claude` CLI 时：`claude plugin marketplace add fzf54122/neo-runner`，再 `claude plugin marketplace update neo-runner`，然后 `claude plugin install neo-runner@neo-runner --scope user`
+- 本机有 `claude` CLI 时：`claude plugin marketplace add fzf54122/proof`，再 `claude plugin marketplace update neo-runner`，然后 `claude plugin install neo-runner@neo-runner --scope user`
 - 写入用户级 skill：`~/.claude/skills/neo-runner`、`~/.agents/skills/neo-runner`；有 Codex 时再写 `~/.codex/skills/neo-runner`
 
 只装二进制：
 
 ```bash
-NEO_RUNNER_SKIP_PLUGINS=1 curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash
+NEO_RUNNER_SKIP_PLUGINS=1 curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash
 ```
 
 没有预编译包时：
 
 ```bash
-cargo install --git https://github.com/fzf54122/neo-runner --tag v0.2.1 --bin neo-runner
+cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner
 ```
 
 确认：
@@ -38,7 +38,7 @@ neo-runner --version
 卸载全局安装（不删项目里的 `.agents/loop.yaml`）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/uninstall.sh | bash
 ```
 
 这会：
@@ -71,7 +71,7 @@ neo-runner init --skill
 `install.sh` 优先走非交互 CLI。没有 `claude` 时，在对话框里输入：
 
 ```text
-/plugin marketplace add fzf54122/neo-runner
+/plugin marketplace add fzf54122/proof
 /plugin marketplace update neo-runner
 /plugin install neo-runner@neo-runner
 ```

@@ -12,9 +12,9 @@ description: Enforce agent completion with neo-runner. Use when the user asks if
 If `neo-runner` is missing:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash
 # fallback:
-# cargo install --git https://github.com/fzf54122/neo-runner --tag v0.2.1 --bin neo-runner
+# cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner
 ```
 
 ## Default command

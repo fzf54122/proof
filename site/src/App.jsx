@@ -179,7 +179,7 @@ function App() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('https://api.github.com/repos/fzf54122/neo-runner')
+    fetch('https://api.github.com/repos/fzf54122/proof')
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
         if (!cancelled && data && typeof data.stargazers_count === 'number') {
