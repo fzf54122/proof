@@ -1,85 +1,112 @@
 {
-  "proof-runner": {
-    "slug": "proof-runner",
-    "repo": "proof-runner",
+  "proof": {
+    "slug": "proof",
+    "repo": "proof",
     "defaultLanguage": "en",
     "zh": {
       "name": "Proof",
-      "kind": "编码 Agent 完工门禁",
-      "summary": "让完成，经得起验证。",
-      "description": "把仓库必需检查写成 YAML 任务循环：Proof 按依赖执行，汇总失败项与证据为 JSON，为编码 Agent 提供明确的完工门槛。",
+      "kind": "编码智能体完工门禁",
+      "summary": "完成，不只是一句声明。",
+      "description": "把格式检查、测试和代码检查写进 YAML。Proof 按依赖执行任务，用 JSON 汇总失败与证据，让编码智能体有据可依地交付。",
       "features": [
         "DAG 依赖调度、并发、重试与超时",
         "JSON 报告包含 failed_tasks 与 evidence",
-        "neo-runner 二进制配合 Skill 与 Hook 使用"
+        "neo-runner 二进制配合技能与停止钩子使用"
       ],
-      "commandLabel": "运行安装脚本安装二进制与 Claude / Codex 插件，再检查版本",
+      "commandLabel": "安装二进制与智能体插件",
       "operations": [
         {
           "id": "init",
           "title": "初始化检查契约",
           "body": "根据仓库根目录标记生成检查配置，运行前先检查 .agents/loop.yaml。",
           "code": "neo-runner init",
-          "note": "在项目根目录运行，可用 --preset rust|go|python|node|generic 指定类型。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "在项目根目录运行；可用 --preset rust|go|python|node|generic 指定类型。"
         },
         {
           "id": "plan",
           "title": "执行前验证",
           "body": "检查 YAML 并查看依赖执行计划，不启动配置中的任务。",
           "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
-          "note": "先修复配置错误或依赖环，再运行检查。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "先修复配置错误或依赖环，再运行检查。"
         },
         {
           "id": "verify",
           "title": "运行完工门禁",
           "body": "执行配置中的检查，用结构化证据代替口头声明。",
           "code": "neo-runner run -f .agents/loop.yaml --output json",
-          "note": "退出码 0 且 ok: true 才通过。退出码 1 需查看 failed_tasks 与 evidence[].excerpt；退出码 2 表示配置加载失败。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "退出码 0 且 ok: true 才通过。退出码 1 时查看 failed_tasks 与 evidence[].excerpt；退出码 2 表示配置加载失败。"
         }
       ]
     },
     "en": {
       "name": "Proof",
       "kind": "Coding-agent completion gate",
-      "summary": "Completion, backed by checks.",
-      "description": "Turn a repository's required checks into a YAML task loop. Proof runs them by dependency, reports failures and evidence as JSON, and gives coding agents a concrete completion gate.",
+      "summary": "Done is more than a claim.",
+      "description": "Put formatting, tests, and lint checks in YAML. Proof runs tasks in dependency order and reports failures with JSON evidence, giving coding agents a concrete gate before delivery.",
       "features": [
         "DAG scheduling, concurrency, retries, and timeouts",
         "JSON reports include failed_tasks and evidence",
         "The neo-runner binary works with a Skill and Hook"
       ],
-      "commandLabel": "Run the installer for the binary and Claude / Codex plugins, then check the version",
+      "commandLabel": "Install the binary and agent plugins",
       "operations": [
         {
           "id": "init",
           "title": "Initialize the contract",
           "body": "Generate a starting gate from the repository’s root markers, then review .agents/loop.yaml before running it.",
           "code": "neo-runner init",
-          "note": "Run in your project root. Use --preset rust|go|python|node|generic to override detection. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Run in your project root. Use --preset rust|go|python|node|generic to override detection."
         },
         {
           "id": "plan",
           "title": "Validate before executing",
           "body": "Check the YAML and inspect the dependency plan without launching the configured tasks.",
           "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
-          "note": "Fix configuration errors or dependency cycles before starting the gate. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Fix configuration errors or dependency cycles before starting the gate."
         },
         {
           "id": "verify",
           "title": "Run the completion gate",
           "body": "Execute the configured checks and read structured evidence instead of relying on a verbal claim.",
           "code": "neo-runner run -f .agents/loop.yaml --output json",
-          "note": "Exit 0 with ok: true is green. Exit 1 requires reading failed_tasks and evidence[].excerpt; exit 2 means configuration loading failed. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Exit 0 with ok: true passes. On exit 1, read failed_tasks and evidence[].excerpt; exit 2 means configuration loading failed."
         }
       ]
     },
-    "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof-runner/main/scripts/install.sh | bash\nneo-runner --version",
-    "docs": "https://github.com/fzf54122/proof-runner/blob/main/README.md",
-    "release": "https://github.com/fzf54122/proof-runner/releases/tag/v0.2.1",
+    "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash\nneo-runner --version",
+    "setupMethods": [
+      {
+        "id": "installer",
+        "label": {
+          "zh": "安装脚本",
+          "en": "Installer"
+        },
+        "code": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash\nneo-runner --version",
+        "hint": {
+          "zh": "支持 Linux x86_64 与 Windows x86_64 的 Bash 环境。安装二进制及 Claude / Codex 插件；仅需二进制时设置 NEO_RUNNER_SKIP_PLUGINS=1。",
+          "en": "For Linux x86_64 or Windows x86_64 with Bash. Installs the binary and Claude / Codex plugins; set NEO_RUNNER_SKIP_PLUGINS=1 for the binary only."
+        }
+      },
+      {
+        "id": "cargo",
+        "label": {
+          "zh": "Cargo 源码安装",
+          "en": "Install with Cargo"
+        },
+        "code": "cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner\nneo-runner --version",
+        "hint": {
+          "zh": "需要 Rust 与 Cargo。固定安装 v0.2.1 二进制，不安装智能体插件。",
+          "en": "Requires Rust and Cargo. Installs the v0.2.1 binary from source, without agent plugins."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/proof/blob/main/README.md",
+    "release": "https://github.com/fzf54122/proof/releases/tag/v0.2.1",
     "preserve": [
       "neo-runner",
       "NEO_RUNNER_SKIP_PLUGINS",
       ".agents/loop.yaml"
-    ]
+    ],
+    "license": "https://github.com/fzf54122/proof/blob/main/LICENSE"
   }
 }
